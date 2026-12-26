@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { categories } from '@/lib/productsData';
 
-const featured = categories.flatMap((c) => c.products.slice(0, 2)).slice(0, 8);
+const featured = categories.flatMap((category) => category.products.slice(0, 2)).slice(0, 8);
 const totalProducts = categories.reduce((sum, c) => sum + c.products.length, 0);
 
 export default function Products() {
@@ -13,9 +13,10 @@ export default function Products() {
         {/* Hero Banner */}
         <div className="scroll-reveal mb-4">
           <div className="red-accent-line mx-auto mb-4" />
-          <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#C8102E] mb-6 block text-center">
+            <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#C8102E] mb-2 block text-center">
             Our Products
           </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] text-center mb-6">Featured Products</h2>
         </div>
         <div className="scroll-reveal">
           <div className="relative rounded-2xl overflow-hidden mb-16 h-64 sm:h-80">
@@ -56,7 +57,7 @@ export default function Products() {
               >
                 <div className="aspect-square bg-gray-50 group-hover:bg-[#A00D24] p-5 flex items-center justify-center transition-colors duration-300">
                   <img
-                    src={`/Product Images/products/${p.img}`}
+                    src={p.img.startsWith('fire-safety/') ? `/${p.img}` : `/Product Images/products/${p.img}`}
                     alt={p.name}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />

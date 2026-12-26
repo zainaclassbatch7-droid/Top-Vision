@@ -1,4 +1,7 @@
-export const categories = [
+type Product = { img: string; name: string; desc: string; subcategory?: string };
+type Category = { label: string; products: Product[] };
+
+export const categories: Category[] = [
   {
     label: 'CCTV Systems',
     products: [
@@ -85,6 +88,24 @@ export const categories = [
       { img: 'ps_sliding_gate.webp', name: 'Sliding Gate', desc: 'Automated Sliding Security Gate' },
       { img: 'ps_static_bollards.webp', name: 'Static Bollards', desc: 'Fixed Security Bollards' },
       { img: 'ps_turnstile.png', name: 'Turnstile', desc: 'Pedestrian Access Turnstile' },
+    ],
+  },
+  {
+    label: 'Fire and Safety',
+    products: [
+      { img: 'fire-safety/01-conventional-system.jpg', name: 'Conventional Fire Alarm System', desc: 'Reliable zone-based fire detection and alarm control', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/02-addressable-system.jpg', name: 'Addressable Fire Alarm System', desc: 'Intelligent device-level fire detection and alarm control', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/03-notifier-kidde-simplex-panels.jpg', name: 'Notifier, Kidde and Simplex Panels', desc: 'Fire alarm control panels from leading manufacturers', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/04-detectors.jpg', name: 'Fire Detectors', desc: 'Fire detection devices and system components', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/05-sounder-flasher.jpg', name: 'Sounders and Flashers', desc: 'Audible and visual fire alarm notification devices', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/06-bells.jpg', name: 'Fire Alarm Bells', desc: 'Audible alarm bells for fire notification', subcategory: 'Fire Alarm Systems' },
+      { img: 'fire-safety/07-fm200-suppression.jpg', name: 'FM-200 Suppression System', desc: 'Clean agent fire suppression equipment', subcategory: 'Fire Suppression Systems' },
+      { img: 'fire-safety/08-co2-suppression.jpg', name: 'CO2 Suppression System', desc: 'Carbon dioxide fire suppression equipment', subcategory: 'Fire Suppression Systems' },
+      { img: 'fire-safety/09-fire-extinguishers.jpg', name: 'Fire Extinguishers', desc: 'Portable fire extinguishing equipment', subcategory: 'Fire Suppression Systems' },
+      { img: 'fire-safety/10-pump-installation.jpg', name: 'Pump Installation', desc: 'Fire pump and pump room installations', subcategory: 'FireFighting Systems' },
+      { img: 'fire-safety/11-sprinkler-system.jpg', name: 'Sprinkler System', desc: 'Automatic sprinkler pipework and protection', subcategory: 'FireFighting Systems' },
+      { img: 'fire-safety/12-deluge-system.jpg', name: 'Deluge System', desc: 'Deluge valve and water spray protection', subcategory: 'FireFighting Systems' },
+      { img: 'fire-safety/13-foam-system.jpg', name: 'Foam System', desc: 'Foam-based fire protection equipment', subcategory: 'FireFighting Systems' },
     ],
   },
 ];

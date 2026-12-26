@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import {
   ArrowLeft, ArrowRight, Send,
-  Camera, Fingerprint, Users, Bell, Phone, ShieldCheck,
+  Camera, Fingerprint, Users, Bell, Phone, ShieldCheck, Flame,
   MapPin, Mail, Clock,
 } from 'lucide-react';
 import { categories } from '@/lib/productsData';
 import BrandMark from '@/components/BrandMark';
 import { submitQuoteRequest } from '@/lib/quoteSubmission';
 
-const categoryIcons = [Camera, Fingerprint, Users, Bell, Phone, ShieldCheck];
+const categoryIcons = [Camera, Fingerprint, Users, Bell, Phone, ShieldCheck, Flame];
 
 const contactInfo = [
   { icon: MapPin, label: 'Office Address', value: 'Khalid bin Al Waleed Street, Opp. AL TAZAJ, Jeddah' },
@@ -85,7 +85,7 @@ export default function AllProducts() {
             Complete Product Catalog
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-5 leading-tight">
-            World-Class Security Equipment
+            Fire and Safety &amp; Security Equipment
           </h1>
           <p className="text-white/60 leading-relaxed max-w-2xl">
             We are exclusive representatives of many renowned manufacturers of CCTV &amp; security
@@ -143,16 +143,25 @@ export default function AllProducts() {
             </a>
           </div>
 
-          {/* Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-            {categories[activeTab].products.map((p) => (
+          {/* Grid grouped by fire and safety subcategory */}
+          <div className="space-y-10">
+          {(categories[activeTab].label === 'Fire and Safety'
+            ? [...new Set(categories[activeTab].products.map((product) => product.subcategory ?? 'Other'))]
+            : [null]
+          ).map((subcategory) => {
+            const products = categories[activeTab].products.filter((product) => !subcategory || product.subcategory === subcategory);
+            return (
+            <div key={subcategory ?? 'all-products'}>
+            {subcategory && <h3 className="text-xl font-bold text-[#1A1A1A] mb-5">{subcategory}</h3>}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            {products.map((p) => (
               <div
                 key={p.img}
                 className="card-hover group bg-white border border-gray-200 rounded-xl overflow-hidden hover:bg-[#C8102E] hover:border-[#C8102E] transition-all duration-300"
               >
                 <div className="aspect-square bg-gray-50 group-hover:bg-[#A00D24] p-6 flex items-center justify-center overflow-hidden transition-colors duration-300">
                   <img
-                    src={`/Product Images/products/${p.img}`}
+                    src={p.img.startsWith('fire-safety/') ? `/${p.img}` : `/Product Images/products/${p.img}`}
                     alt={p.name}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
@@ -171,6 +180,10 @@ export default function AllProducts() {
                 </div>
               </div>
             ))}
+            </div>
+            </div>
+            );
+          })}
           </div>
         </div>
       </section>
